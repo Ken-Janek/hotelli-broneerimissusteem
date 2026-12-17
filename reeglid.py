@@ -10,3 +10,8 @@ def kontrolli(algus, lopp, ajad, kell=date.today):
         if algus < lahkumine and saabumine < lopp:
             raise ValueError("Tuba on hõivatud.")
 
+
+def tuhista(olek):
+    if olek != "aktiivne":
+        raise ValueError("Broneering on juba tühistatud.")
+    return "tühistatud"

@@ -18,3 +18,4 @@ class Broneering(Alus):
     klient: Mapped[str]
     algus: Mapped[date]
     lopp: Mapped[date]
+    olek: Mapped[str] = mapped_column(default="aktiivne")
