@@ -1,6 +1,6 @@
 from sqlalchemy import select
 from mudelid import Broneering, Tuba
-from reeglid import kontrolli
+from reeglid import kontrolli, tuhista
 
 
 def broneeri(seanss, number, klient, algus, lopp):
@@ -8,9 +8,22 @@ def broneeri(seanss, number, klient, algus, lopp):
     if not tuba or not klient.strip():
         raise ValueError("Kontrolli toa numbrit ja kliendi nime.")
     ajad = seanss.execute(select(Broneering.algus, Broneering.lopp).where(
-        Broneering.tuba_id == tuba.id))
+        Broneering.tuba_id == tuba.id, Broneering.olek == "aktiivne"))
     kontrolli(algus, lopp, ajad)
     kirje = Broneering(tuba_id=tuba.id, klient=klient.strip(), algus=algus, lopp=lopp)
     seanss.add(kirje)
     seanss.flush()
     return kirje.id
+
+
+def leia_broneering(seanss, tunnus):
+    kirje = seanss.get(Broneering, tunnus)
+    if kirje is None:
+        raise ValueError("Broneeringut ei leitud.")
+    return kirje
+
+
+def tuhista_broneering(seanss, tunnus):
+    kirje = leia_broneering(seanss, tunnus)
+    kirje.olek = tuhista(kirje.olek)
+
