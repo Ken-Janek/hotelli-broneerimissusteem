@@ -15,3 +15,9 @@ def tuhista(olek):
     if olek != "aktiivne":
         raise ValueError("Broneering on juba tühistatud.")
     return "tühistatud"
+
+
+def hind(algus, lopp, oohind):
+    if lopp <= algus:
+        raise ValueError("Vaja on vähemalt üht ööd.")
+    return (lopp - algus).days * oohind

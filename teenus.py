@@ -1,6 +1,6 @@
 from sqlalchemy import select
 from mudelid import Broneering, Tuba
-from reeglid import kontrolli, tuhista
+from reeglid import kontrolli, tuhista, hind
 
 
 def broneeri(seanss, number, klient, algus, lopp):
@@ -26,4 +26,12 @@ def leia_broneering(seanss, tunnus):
 def tuhista_broneering(seanss, tunnus):
     kirje = leia_broneering(seanss, tunnus)
     kirje.olek = tuhista(kirje.olek)
+
+
+
+def broneeringu_hind(seanss, tunnus):
+
+    kirje = leia_broneering(seanss, tunnus)
+    tuba = seanss.get(Tuba, kirje.tuba_id)
+    return hind(kirje.algus, kirje.lopp, tuba.oohind)
 
