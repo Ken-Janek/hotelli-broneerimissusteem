@@ -27,3 +27,9 @@ def tuhista_broneering(seanss, tunnus):
     kirje = leia_broneering(seanss, tunnus)
     kirje.olek = tuhista(kirje.olek)
 
+
+
+def broneeringu_hind(seanss, tunnus):
+    from reeglid import hind
+    kirje = leia_broneering(seanss, tunnus)
+    return hind(kirje.algus, kirje.lopp, seanss.get(Tuba, kirje.tuba_id).oohind)

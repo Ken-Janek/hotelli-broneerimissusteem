@@ -8,6 +8,7 @@ class Tuba(Alus):
     __tablename__ = "tuba"
     id: Mapped[int] = mapped_column(primary_key=True)
     number: Mapped[str] = mapped_column(unique=True)
+    oohind: Mapped[int]
 
 
 class Broneering(Alus):
@@ -19,3 +20,4 @@ class Broneering(Alus):
     algus: Mapped[date]
     lopp: Mapped[date]
     olek: Mapped[str] = mapped_column(default="aktiivne")
+
