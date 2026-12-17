@@ -6,6 +6,7 @@ def kontrolli(algus, lopp, ajad, kell=date.today):
         raise ValueError("Saabumine on minevikus.")
     if lopp <= algus:
         raise ValueError("Lahkumine peab olema pärast saabumist.")
-    for a, b in ajad:
-        if algus < b and a < lopp:
+    for saabumine, lahkumine in ajad:
+        if algus < lahkumine and saabumine < lopp:
             raise ValueError("Tuba on hõivatud.")
+
