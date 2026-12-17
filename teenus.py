@@ -16,8 +16,14 @@ def broneeri(seanss, number, klient, algus, lopp):
     return kirje.id
 
 
-def tuhista_broneering(seanss, tunnus):
+def leia_broneering(seanss, tunnus):
     kirje = seanss.get(Broneering, tunnus)
     if kirje is None:
         raise ValueError("Broneeringut ei leitud.")
+    return kirje
+
+
+def tuhista_broneering(seanss, tunnus):
+    kirje = leia_broneering(seanss, tunnus)
     kirje.olek = tuhista(kirje.olek)
+
